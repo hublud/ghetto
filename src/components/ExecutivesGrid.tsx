@@ -1,16 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { EXECUTIVES, Executive } from "@/data/oddghetto";
 import { ArrowUpRightIcon, CloseIcon, MapPinIcon } from "./Icons";
 
 export function ExecutivesGrid({
   showHeader = true,
+  usePlaceholders = false,
   executives = EXECUTIVES,
 }: {
   showHeader?: boolean;
+  usePlaceholders?: boolean;
   executives?: Executive[];
 }) {
   const [selectedExec, setSelectedExec] = useState<Executive | null>(null);
@@ -26,7 +27,7 @@ export function ExecutivesGrid({
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.24em] text-red-500">
                 <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
-                03 / Label Leadership
+                02 / Label Leadership
               </span>
               <h2 className="mt-3 text-4xl font-black tracking-tight text-white uppercase sm:text-6xl">
                 Executives<span className="text-red-600">.</span>
@@ -64,27 +65,18 @@ export function ExecutivesGrid({
                   </span>
                 </div>
 
-                {/* Portrait / Monogram Frame */}
-                <div className="relative mt-6 flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-zinc-900 via-black to-red-950/40">
-                  {exec.image ? (
-                    <Image
-                      src={exec.image}
-                      alt={exec.name}
-                      fill
-                      sizes="280px"
-                      className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="flex flex-col items-center">
-                      <span className="text-5xl font-black tracking-tighter text-white/90 group-hover:text-red-500 transition-colors">
-                        {exec.initials}
-                        <span className="text-red-600">.</span>
-                      </span>
-                      <span className="mt-2 text-[10px] font-mono uppercase tracking-[0.22em] text-zinc-500">
-                        Executive Profile
-                      </span>
-                    </div>
-                  )}
+                {/* Portrait / Placeholder Frame */}
+                <div className="relative mt-6 flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={
+                      usePlaceholders || !exec.image
+                        ? "/images/placeholders/exec-avatar.svg"
+                        : exec.image
+                    }
+                    alt={exec.name}
+                    className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
 
                 <h3 className="mt-5 text-lg font-black uppercase tracking-tight text-white group-hover:text-red-400 transition-colors">

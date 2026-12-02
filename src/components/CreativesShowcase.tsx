@@ -9,9 +9,11 @@ import { SocialLinks } from "./SocialLinks";
 
 export function CreativesShowcase({
   showAllHeader = true,
+  showCollective = true,
   creatives = CREATIVES,
 }: {
   showAllHeader?: boolean;
+  showCollective?: boolean;
   creatives?: Creative[];
 }) {
   const flagship = creatives[0] ?? CREATIVES[0];
@@ -147,16 +149,16 @@ export function CreativesShowcase({
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href={`/creatives/${flagship.slug}`}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-xs font-black uppercase tracking-[0.16em] text-black transition-all hover:bg-red-600 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full bg-red-600 px-8 py-4 text-xs font-black uppercase tracking-[0.16em] text-white transition-all hover:bg-white hover:text-black"
               >
-                <span>Open Artiste Profile</span>
+                <span>See More</span>
                 <ArrowUpRightIcon className="w-4 h-4" />
               </Link>
               <a
                 href="https://ffm.to/odd-1mli"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white transition-all hover:border-red-600 hover:text-red-400"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white transition-all hover:border-red-600 hover:text-red-400"
               >
                 <span>Listen to Releases</span>
                 <ArrowUpRightIcon className="w-4 h-4" />
@@ -174,7 +176,8 @@ export function CreativesShowcase({
         </div>
 
         {/* Collective & Producer Roster Slots */}
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        {showCollective && (
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
           {collective.map((member) => (
             <Link
               key={member.id}
@@ -212,7 +215,8 @@ export function CreativesShowcase({
               </div>
             </Link>
           ))}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -12,11 +12,9 @@ import {
   SearchIcon,
 } from "./Icons";
 import {
-  BLOG_POSTS,
   CREATIVES,
   DROPDOWN_CATEGORIES,
   EXECUTIVES,
-  HOME_CATEGORIES,
   MEDIA_RELEASES,
   SERVICES,
   UPDATES,
@@ -94,32 +92,12 @@ export function SiteHeader() {
   const searchResults = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
-      return [
-        {
-          type: "Creative",
-          title: "Singsqurade",
-          subtitle: "Lagos-based Afrobeat Working Artiste",
-          href: "/creatives/singsqurade",
-        },
-        {
-          type: "Media",
-          title: "Odd • Deliver Me • Fever",
-          subtitle: "Official Discography & Visuals",
-          href: "/media",
-        },
-        {
-          type: "Service",
-          title: "Music & Creative Direction",
-          subtitle: "Brand partnerships, sync & live bookings",
-          href: "/services",
-        },
-        {
-          type: "Join",
-          title: "Join Oddghetto",
-          subtitle: "Submit demos, portfolios & fellowship roles",
-          href: "/join",
-        },
-      ];
+      return DROPDOWN_CATEGORIES.map((item) => ({
+        type: "Menu",
+        title: item.label,
+        subtitle: item.subtitle,
+        href: item.href,
+      }));
     }
 
     const items: Array<{
@@ -202,21 +180,6 @@ export function SiteHeader() {
       }
     }
 
-    for (const b of BLOG_POSTS) {
-      if (
-        b.title.toLowerCase().includes(q) ||
-        b.excerpt.toLowerCase().includes(q) ||
-        b.category.toLowerCase().includes(q)
-      ) {
-        items.push({
-          type: "Blog",
-          title: b.title,
-          subtitle: `${b.category} • ${b.author}`,
-          href: `/blog/${b.slug}`,
-        });
-      }
-    }
-
     return items.slice(0, 8);
   }, [query]);
 
@@ -232,33 +195,19 @@ export function SiteHeader() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <BrandLogo />
 
-          {/* Desktop Primary Categories (Home Page Categories + Drop-Down Category) */}
-          <nav
-            aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-8"
-          >
-            {HOME_CATEGORIES.map((item) => {
-              const isHome = pathname === "/";
-              const isActive =
-                pathname === item.route ||
-                pathname.startsWith(`${item.route}/`);
-              return (
-                <Link
-                  key={item.label}
-                  href={isHome && item.href.startsWith("/#") ? item.href : item.route}
-                  className={`relative text-sm font-bold tracking-[0.12em] uppercase transition-colors ${
-                    isActive
-                      ? "text-red-500"
-                      : "text-white hover:text-red-500"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+          {/* Navbar Right: Search + Drop-down Category ONLY */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setSearchPath(pathname)}
+              aria-label="Search Oddghetto"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition-colors hover:border-red-600 hover:text-red-500"
+            >
+              <SearchIcon className="w-4 h-4" />
+            </button>
 
-            {/* Drop-down Category */}
-            <div ref={dropdownRef} className="relative">
+            {/* Desktop Drop-down Category (Strictly the 6 requested items) */}
+            <div ref={dropdownRef} className="relative hidden lg:block">
               <button
                 type="button"
                 onClick={() =>
@@ -268,10 +217,10 @@ export function SiteHeader() {
                 }
                 aria-expanded={dropdownOpen}
                 aria-haspopup="true"
-                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold tracking-[0.15em] uppercase transition-all ${
+                className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-bold tracking-[0.16em] uppercase transition-all ${
                   dropdownOpen
                     ? "border-red-600 bg-red-600 text-white"
-                    : "border-white/25 bg-black/70 text-white hover:border-red-600 hover:text-red-400"
+                    : "border-white/25 bg-black/75 text-white hover:border-red-600 hover:text-red-400"
                 }`}
               >
                 <span>Menu</span>
@@ -286,14 +235,13 @@ export function SiteHeader() {
                 <div className="absolute right-0 mt-3 w-[360px] rounded-2xl border border-white/15 bg-zinc-950/98 p-3 shadow-2xl shadow-black/90 backdrop-blur-xl">
                   <div className="flex items-center justify-between px-3 pb-2 mb-2 border-b border-white/10">
                     <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-red-500">
-                      Oddghetto Directory
+                      Menu
                     </span>
                     <span className="text-[11px] font-mono text-zinc-500">
-                      {DROPDOWN_CATEGORIES.length.toString().padStart(2, "0")}{" "}
-                      Destinations
+                      06 Categories
                     </span>
                   </div>
-                  <div className="flex flex-col gap-1 max-h-[70vh] overflow-y-auto">
+                  <div className="flex flex-col gap-1">
                     {DROPDOWN_CATEGORIES.map((item, idx) => {
                       const active = pathname === item.href;
                       return (
@@ -328,27 +276,8 @@ export function SiteHeader() {
                 </div>
               )}
             </div>
-          </nav>
 
-          {/* Right Utility Actions (Mavin-style Search + CTA + Mobile Hamburger) */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setSearchPath(pathname)}
-              aria-label="Search Oddghetto"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition-colors hover:border-red-600 hover:text-red-500"
-            >
-              <SearchIcon className="w-4 h-4" />
-            </button>
-
-            <Link
-              href="/contact"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-red-600 px-5 py-2.5 text-xs font-bold tracking-[0.14em] text-white uppercase transition-all hover:bg-white hover:text-black"
-            >
-              <span>Contacts</span>
-              <ArrowUpRightIcon className="w-3.5 h-3.5" />
-            </Link>
-
+            {/* Mobile Menu Button */}
             <button
               type="button"
               onClick={() =>
@@ -366,66 +295,42 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {/* Mobile Full Drawer */}
+        {/* Mobile Drop-down Drawer (Strictly the 6 requested items) */}
         {mobileOpen && (
           <div className="lg:hidden border-t border-white/15 bg-black/98 backdrop-blur-xl px-4 py-6 max-h-[85vh] overflow-y-auto">
-            <div className="mx-auto max-w-2xl space-y-6">
-              <div>
-                <p className="text-[11px] font-mono tracking-[0.2em] text-red-500 uppercase mb-3">
-                  Home Sections
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {HOME_CATEGORIES.map((item) => (
-                    <Link
-                      key={item.label}
-                      href={
-                        pathname === "/" && item.href.startsWith("/#")
-                          ? item.href
-                          : item.route
-                      }
-                      onClick={closeAllMenus}
-                      className="rounded-xl border border-white/15 bg-zinc-950 px-3 py-3 text-center text-xs font-bold uppercase tracking-wider text-white hover:border-red-600 hover:text-red-400"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <p className="text-[11px] font-mono tracking-[0.2em] text-red-500 uppercase mb-3">
-                  Explore Oddghetto
-                </p>
-                <div className="divide-y divide-white/10 rounded-2xl border border-white/15 bg-zinc-950">
-                  {DROPDOWN_CATEGORIES.map((item, idx) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={closeAllMenus}
-                      className="flex items-center justify-between px-4 py-3.5 hover:bg-white/5"
-                    >
-                      <div>
-                        <span className="text-xs font-mono text-red-500 mr-2">
-                          0{idx + 1}
-                        </span>
-                        <span className="text-sm font-bold text-white">
-                          {item.label}
-                        </span>
-                        <p className="text-xs text-zinc-400 mt-0.5">
-                          {item.subtitle}
-                        </p>
-                      </div>
-                      <ArrowUpRightIcon className="w-4 h-4 text-zinc-400" />
-                    </Link>
-                  ))}
-                </div>
+            <div className="mx-auto max-w-2xl">
+              <p className="text-[11px] font-mono tracking-[0.2em] text-red-500 uppercase mb-3">
+                Menu
+              </p>
+              <div className="divide-y divide-white/10 rounded-2xl border border-white/15 bg-zinc-950">
+                {DROPDOWN_CATEGORIES.map((item, idx) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeAllMenus}
+                    className="flex items-center justify-between px-4 py-3.5 hover:bg-white/5"
+                  >
+                    <div>
+                      <span className="text-xs font-mono text-red-500 mr-2">
+                        0{idx + 1}
+                      </span>
+                      <span className="text-sm font-bold text-white">
+                        {item.label}
+                      </span>
+                      <p className="text-xs text-zinc-400 mt-0.5">
+                        {item.subtitle}
+                      </p>
+                    </div>
+                    <ArrowUpRightIcon className="w-4 h-4 text-zinc-400" />
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
         )}
       </header>
 
-      {/* Mavin-style Global Search Overlay */}
+      {/* Global Search Overlay */}
       {searchOpen && (
         <div
           className="fixed inset-0 z-[60] flex items-start justify-center bg-black/90 px-4 pt-24 backdrop-blur-md"
@@ -442,7 +347,7 @@ export function SiteHeader() {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search Singsqurade, releases, services, executives..."
+                  placeholder="Search Singsqurade, services, updates, contacts..."
                   className="w-full bg-transparent text-base text-white placeholder-zinc-500 focus:outline-none"
                 />
               </div>
@@ -457,12 +362,11 @@ export function SiteHeader() {
 
             <div className="mt-4">
               <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-3">
-                {query ? "Matching Results" : "Quick Access"}
+                {query ? "Matching Results" : "Menu"}
               </p>
               {searchResults.length === 0 ? (
                 <p className="py-6 text-center text-sm text-zinc-400">
-                  No matches found for &ldquo;{query}&rdquo;. Try searching
-                  Singsqurade, Deliver Me, Fever, Odd, or Services.
+                  No matches found for &ldquo;{query}&rdquo;.
                 </p>
               ) : (
                 <div className="space-y-2 max-h-[55vh] overflow-y-auto">

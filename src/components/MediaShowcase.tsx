@@ -45,7 +45,7 @@ export function MediaShowcase({
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.24em] text-red-600">
                 <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
-                02 / Discography & Visuals
+                03 / Discography & Visuals
               </span>
               <h2 className="mt-3 text-4xl font-black tracking-tight text-black uppercase sm:text-6xl">
                 Media<span className="text-red-600">.</span>

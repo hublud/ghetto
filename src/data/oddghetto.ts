@@ -115,9 +115,8 @@ export const BRAND = {
 
 export const HOME_CATEGORIES = [
   { label: "Creatives.", href: "/#creatives", route: "/creatives" },
-  { label: "Media.", href: "/#media", route: "/media" },
   { label: "Executives.", href: "/#executives", route: "/executives" },
-  { label: "Blog.", href: "/blog", route: "/blog" },
+  { label: "Media.", href: "/#media", route: "/media" },
 ] as const;
 
 export const DROPDOWN_CATEGORIES = [
@@ -125,11 +124,6 @@ export const DROPDOWN_CATEGORIES = [
     label: "Updates",
     href: "/updates",
     subtitle: "Latest drops, label announcements & Lagos press",
-  },
-  {
-    label: "Blog",
-    href: "/blog",
-    subtitle: "Stories, gallery features & YouTube sessions",
   },
   {
     label: "Our services",
@@ -155,11 +149,6 @@ export const DROPDOWN_CATEGORIES = [
     label: "Contacts",
     href: "/contact",
     subtitle: "Bookings, sync licensing, press & general inquiries",
-  },
-  {
-    label: "Blog Admin",
-    href: "/admin",
-    subtitle: "Publish posts, upload galleries & manage submissions",
   },
 ] as const;
 
@@ -316,8 +305,8 @@ export const EXECUTIVES: Executive[] = [
     location: "Lagos, Nigeria",
     bio: "Leads Oddghetto's overarching vision, label strategy, and global partnerships—building sustainable infrastructure for independent Afrobeat talent out of Lagos.",
     focusAreas: ["Label Vision", "Global Partnerships", "Executive Strategy"],
-    initials: "OG",
-    image: "/images/og-logo.jpeg",
+    initials: "01",
+    image: "/images/placeholders/exec-avatar.svg",
   },
   {
     id: "exec-creative",
@@ -327,7 +316,8 @@ export const EXECUTIVES: Executive[] = [
     location: "Lagos, Nigeria",
     bio: "Oversees sonic curation, visual storytelling, and release rollouts across the Oddghetto roster, ensuring every project carries raw emotional truth.",
     focusAreas: ["A&R Curation", "Visual Identity", "Release Rollouts"],
-    initials: "CD",
+    initials: "02",
+    image: "/images/placeholders/exec-avatar.svg",
   },
   {
     id: "exec-ops",
@@ -337,7 +327,8 @@ export const EXECUTIVES: Executive[] = [
     location: "Lagos • London",
     bio: "Manages touring logistics, brand activations, publishing administration, and Oddghetto's talent incubation pipeline.",
     focusAreas: ["Publishing & Sync", "Live Touring", "Brand Deals"],
-    initials: "OP",
+    initials: "03",
+    image: "/images/placeholders/exec-avatar.svg",
   },
   {
     id: "exec-media",
@@ -347,7 +338,75 @@ export const EXECUTIVES: Executive[] = [
     location: "Lagos, Nigeria",
     bio: "Drives press coverage, digital community growth, and documentary content connecting Oddghetto artistes with fans worldwide.",
     focusAreas: ["Editorial PR", "Digital Campaigns", "Fan Community"],
-    initials: "MC",
+    initials: "04",
+    image: "/images/placeholders/exec-avatar.svg",
+  },
+];
+
+export const MEDIA_PLACEHOLDERS: MediaRelease[] = [
+  {
+    id: "media-placeholder-1",
+    title: "Music Visual 01",
+    artist: "Oddghetto Media",
+    artistSlug: "singsqurade",
+    type: "Visual",
+    year: "2026",
+    duration: "Placeholder",
+    coverImage: "/images/placeholders/media-1.svg",
+    description:
+      "Placeholder media visual slot. Ready to be updated with official music videos and visualizers.",
+    credits: "Oddghetto Media Archive",
+    featuredTrack: "Media Placeholder 01",
+    accentTag: "Visual Slot",
+    streamingUrl: "/media",
+  },
+  {
+    id: "media-placeholder-2",
+    title: "Live Session 02",
+    artist: "Oddghetto Media",
+    artistSlug: "singsqurade",
+    type: "Single",
+    year: "2026",
+    duration: "Placeholder",
+    coverImage: "/images/placeholders/media-2.svg",
+    description:
+      "Placeholder audio & live performance slot. Ready to link directly to your upcoming releases.",
+    credits: "Oddghetto Sound Desk",
+    featuredTrack: "Media Placeholder 02",
+    accentTag: "Audio Slot",
+    streamingUrl: "/media",
+  },
+  {
+    id: "media-placeholder-3",
+    title: "Press Editorial 03",
+    artist: "Oddghetto Media",
+    artistSlug: "singsqurade",
+    type: "Editorial",
+    year: "2026",
+    duration: "Placeholder",
+    coverImage: "/images/placeholders/media-3.svg",
+    description:
+      "Placeholder press & editorial gallery slot for behind-the-scenes photography and lookbooks.",
+    credits: "Oddghetto Editorial",
+    featuredTrack: "Media Placeholder 03",
+    accentTag: "Editorial Slot",
+    streamingUrl: "/media",
+  },
+  {
+    id: "media-placeholder-4",
+    title: "Studio Archive 04",
+    artist: "Oddghetto Media",
+    artistSlug: "singsqurade",
+    type: "Single",
+    year: "2026",
+    duration: "Placeholder",
+    coverImage: "/images/placeholders/media-4.svg",
+    description:
+      "Placeholder studio archive slot for unreleased previews, stems, and documentary clips.",
+    credits: "Oddghetto Studios Lagos",
+    featuredTrack: "Media Placeholder 04",
+    accentTag: "Archive Slot",
+    streamingUrl: "/media",
   },
 ];
 
