@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --og-black: #050505;
+  --og-surface: #0e0e0e;
+  --og-surface-elevated: #161616;
+  --og-red: #dc2626;
+  --og-red-bright: #ef233c;
+  --og-white: #ffffff;
+  --og-muted: #a1a1aa;
+  --og-border: rgba(255, 255, 255, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-og-black: var(--og-black);
+  --color-og-surface: var(--og-surface);
+  --color-og-surface-elevated: var(--og-surface-elevated);
+  --color-og-red: var(--og-red);
+  --color-og-red-bright: var(--og-red-bright);
+  --color-og-white: var(--og-white);
+  --color-og-muted: var(--og-muted);
+  --font-sans: "Inter", "SF Pro Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+  color: #ffffff;
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+  font-family: "Inter", "SF Pro Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.og-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.og-red-glow {
+  background: radial-gradient(
+    circle at 65% 35%,
+    rgba(220, 38, 38, 0.28),
+    rgba(220, 38, 38, 0.06) 45%,
+    transparent 72%
+  );
+}
