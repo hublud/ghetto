@@ -26,15 +26,9 @@ export function BrandLogo({ compact = false, className = "" }: BrandLogoProps) {
         />
       </div>
       {!compact && (
-        <div className="flex flex-col leading-none">
-          <span className="text-lg font-black tracking-[0.18em] text-white uppercase">
-            ODD<span className="text-red-600">GHETTO</span>
-            <span className="text-red-600">.</span>
-          </span>
-          <span className="text-[10px] font-mono tracking-[0.26em] text-zinc-400 uppercase mt-1">
-            Lagos • Music & Direction
-          </span>
-        </div>
+        <span className="text-lg font-black tracking-[0.18em] text-white uppercase leading-none">
+          ODD<span className="text-red-600">GHETTO</span>
+        </span>
       )}
     </Link>
   );

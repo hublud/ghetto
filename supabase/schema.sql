@@ -54,9 +54,12 @@ CREATE TABLE IF NOT EXISTS public.executives (
   focus_areas JSONB NOT NULL DEFAULT '[]'::jsonb,
   initials TEXT NOT NULL,
   image TEXT,
+  secondary_image TEXT,
   sort_order INTEGER NOT NULL DEFAULT 0,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE public.executives ADD COLUMN IF NOT EXISTS secondary_image TEXT;
 
 -- 4. UPDATES (News, Releases, Press)
 CREATE TABLE IF NOT EXISTS public.updates (
@@ -233,46 +236,18 @@ INSERT INTO public.media_releases (
   'Captured on the warm streets of Lagos, Fever channels raw romantic tension and unmistakable rhythm—where street realism meets soulful Afrobeat warmth.',
   'Performed by Singsqurade • Visual Direction by Oddghetto',
   'Fever (Lagos Session)', 'Music & Visual', 'https://ffm.to/odd-1mli', 3
-),
-(
-  'studio-portraits', 'Crimson Studio Series', 'Singsqurade', 'singsqurade', 'Editorial', '2026', 'Gallery',
-  '/images/singsqurade-portrait-front.jpeg',
-  'Official Oddghetto press & editorial lookbook framing Singsqurade in signature Crimson Red, Black, and White ahead of upcoming live showcases.',
-  'Art Direction by Oddghetto • Photography Archive',
-  'Press Kit & Stills', 'Editorial', '/creatives/singsqurade', 4
 )
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.executives (
-  id, name, title, department, location, bio, focus_areas, initials, image, sort_order
+  id, name, title, department, location, bio, focus_areas, initials, image, secondary_image, sort_order
 ) VALUES
 (
-  'exec-founder', 'Founder & Executive Director', 'Founder / Chief Executive',
-  'Executive Leadership', 'Lagos, Nigeria',
-  'Leads Oddghetto''s overarching vision, label strategy, and global partnerships—building sustainable infrastructure for independent Afrobeat talent out of Lagos.',
-  '["Label Vision", "Global Partnerships", "Executive Strategy"]'::jsonb,
-  'OG', '/images/og-logo.jpeg', 1
-),
-(
-  'exec-creative', 'Head of Music & Creative Direction', 'VP, A&R and Creative Direction',
-  'Music & Creative', 'Lagos, Nigeria',
-  'Oversees sonic curation, visual storytelling, and release rollouts across the Oddghetto roster, ensuring every project carries raw emotional truth.',
-  '["A&R Curation", "Visual Identity", "Release Rollouts"]'::jsonb,
-  'CD', NULL, 2
-),
-(
-  'exec-ops', 'Head of Operations & Talent', 'Chief Operating Officer',
-  'Operations & Management', 'Lagos • London',
-  'Manages touring logistics, brand activations, publishing administration, and Oddghetto''s talent incubation pipeline.',
-  '["Publishing & Sync", "Live Touring", "Brand Deals"]'::jsonb,
-  'OP', NULL, 3
-),
-(
-  'exec-media', 'Director of Media & Culture', 'Head of Digital & PR',
-  'Media & Communications', 'Lagos, Nigeria',
-  'Drives press coverage, digital community growth, and documentary content connecting Oddghetto artistes with fans worldwide.',
-  '["Editorial PR", "Digital Campaigns", "Fan Community"]'::jsonb,
-  'MC', NULL, 4
+  'sara-gonzalez', 'Sara Gonzalez', 'Partner & Mgt',
+  'Partner & Management', 'Global • Lagos',
+  'Sara Gonzalez leads partnerships, talent management, and strategic operations at Oddghetto—guiding artiste positioning, global collaborations, and long-term career infrastructure.',
+  '["Partner & Management", "Global Partnerships", "Talent Strategy"]'::jsonb,
+  'SG', '/images/sara-gonzalez-1.jpg', '/images/sara-gonzalez-2.jpg', 1
 )
 ON CONFLICT (id) DO NOTHING;
 

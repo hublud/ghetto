@@ -79,7 +79,14 @@ export async function getMediaReleases(): Promise<MediaRelease[]> {
       return MEDIA_RELEASES;
     }
 
-    return data.map((row) => ({
+    const filteredRows = data.filter(
+      (row) => String(row.id) !== "studio-portraits"
+    );
+    if (filteredRows.length === 0) {
+      return MEDIA_RELEASES;
+    }
+
+    return filteredRows.map((row) => ({
       id: row.id as string,
       title: row.title as string,
       artist: row.artist as string,
@@ -114,7 +121,18 @@ export async function getExecutives(): Promise<Executive[]> {
       return EXECUTIVES;
     }
 
-    return data.map((row) => ({
+    const legacyDummyIds = new Set([
+      "exec-founder",
+      "exec-creative",
+      "exec-ops",
+      "exec-media",
+    ]);
+    const nonDummy = data.filter((row) => !legacyDummyIds.has(String(row.id)));
+    if (nonDummy.length === 0) {
+      return EXECUTIVES;
+    }
+
+    return nonDummy.map((row) => ({
       id: row.id as string,
       name: row.name as string,
       title: row.title as string,
@@ -126,6 +144,7 @@ export async function getExecutives(): Promise<Executive[]> {
         : [],
       initials: row.initials as string,
       image: (row.image as string | null) ?? undefined,
+      secondaryImage: (row.secondary_image as string | null) ?? undefined,
     }));
   } catch {
     return EXECUTIVES;

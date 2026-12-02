@@ -1,20 +1,36 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { EXECUTIVES, Executive } from "@/data/oddghetto";
+import { EXECUTIVES, type Executive } from "@/data/oddghetto";
 import { ArrowUpRightIcon, CloseIcon, MapPinIcon } from "./Icons";
 
 export function ExecutivesGrid({
   showHeader = true,
-  usePlaceholders = false,
   executives = EXECUTIVES,
 }: {
   showHeader?: boolean;
-  usePlaceholders?: boolean;
   executives?: Executive[];
 }) {
   const [selectedExec, setSelectedExec] = useState<Executive | null>(null);
+  const [activePhoto, setActivePhoto] = useState<"primary" | "secondary">(
+    "primary"
+  );
+
+  useEffect(() => {
+    if (!selectedExec) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedExec(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedExec]);
+
+  const openModal = (exec: Executive) => {
+    setActivePhoto("primary");
+    setSelectedExec(exec);
+  };
 
   return (
     <section
@@ -23,137 +39,201 @@ export function ExecutivesGrid({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showHeader && (
-          <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.24em] text-red-500">
-                <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
-                02 / Label Leadership
-              </span>
-              <h2 className="mt-3 text-4xl font-black tracking-tight text-white uppercase sm:text-6xl">
-                Executives<span className="text-red-600">.</span>
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-                The leadership desk guiding Oddghetto&apos;s music strategy, A&R
-                curation, publishing, and global expansion from Lagos.
-              </p>
-            </div>
-            <Link
-              href="/executives"
-              className="group inline-flex items-center gap-2 self-start rounded-full border border-white/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition-all hover:border-red-600 hover:bg-red-600 md:self-auto"
-            >
-              <span>Leadership Directory</span>
-              <ArrowUpRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
+          <div className="mb-14">
+            <h2 className="text-4xl font-black tracking-tight text-white uppercase sm:text-6xl">
+              Executives<span className="text-red-600">.</span>
+            </h2>
           </div>
         )}
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {executives.map((exec, index) => (
+        {/* Executive Portrait Card(s) — Tap image to open modal */}
+        <div
+          className={
+            executives.length === 1
+              ? "mx-auto max-w-lg"
+              : "grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+          }
+        >
+          {executives.map((exec) => (
             <button
               key={exec.id}
               type="button"
-              onClick={() => setSelectedExec(exec)}
-              className="group flex flex-col justify-between rounded-3xl border border-white/15 bg-zinc-950 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-red-600"
+              onClick={() => openModal(exec)}
+              aria-label={`View ${exec.name} — ${exec.title}`}
+              className="group relative block w-full overflow-hidden rounded-3xl border border-white/15 bg-zinc-950 text-left transition-all duration-300 hover:-translate-y-1 hover:border-red-600 hover:shadow-2xl hover:shadow-red-950/30 focus:outline-none"
             >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-red-500">
-                    0{index + 1}
-                  </span>
-                  <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-zinc-400">
-                    {exec.department}
-                  </span>
-                </div>
-
-                {/* Portrait / Placeholder Frame */}
-                <div className="relative mt-6 flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={
-                      usePlaceholders || !exec.image
-                        ? "/images/placeholders/exec-avatar.svg"
-                        : exec.image
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-black">
+                {exec.image && (
+                  <Image
+                    src={exec.image}
+                    alt={`${exec.name} — ${exec.title}`}
+                    fill
+                    sizes={
+                      executives.length === 1
+                        ? "(max-width: 640px) 100vw, 512px"
+                        : "(max-width: 768px) 100vw, 33vw"
                     }
-                    alt={exec.name}
-                    className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
+
+                <div className="absolute top-4 right-4 flex items-center justify-end">
+                  <span className="rounded-full border border-white/25 bg-black/75 px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-zinc-200 backdrop-blur-sm">
+                    Tap Image
+                  </span>
                 </div>
 
-                <h3 className="mt-5 text-lg font-black uppercase tracking-tight text-white group-hover:text-red-400 transition-colors">
-                  {exec.name}
-                </h3>
-                <p className="mt-1 text-xs font-mono text-zinc-400">
-                  {exec.title}
-                </p>
-              </div>
+                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-red-400">
+                      {exec.title}
+                    </p>
+                    <h3 className="mt-1 text-3xl font-black uppercase tracking-tight text-white group-hover:text-red-500 transition-colors">
+                      {exec.name}
+                    </h3>
+                    <span className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300">
+                      <MapPinIcon className="w-3.5 h-3.5 text-red-500" />
+                      {exec.location}
+                    </span>
+                  </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-bold uppercase tracking-wider text-zinc-300">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-400">
-                  <MapPinIcon className="w-3.5 h-3.5 text-red-500" />
-                  {exec.location}
-                </span>
-                <ArrowUpRightIcon className="w-4 h-4 text-red-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-600 text-white transition-transform duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-black">
+                    <ArrowUpRightIcon className="w-4 h-4" />
+                  </span>
+                </div>
               </div>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Executive Bio Modal */}
+      {/* Executive Bio Modal Box */}
       {selectedExec && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
+          aria-label={`${selectedExec.name} profile`}
+          onClick={() => setSelectedExec(null)}
         >
-          <div className="relative w-full max-w-lg rounded-3xl border border-white/20 bg-zinc-950 p-7 text-white shadow-2xl">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/15 bg-zinc-950 p-6 text-white shadow-2xl sm:p-10"
+          >
             <button
               type="button"
               onClick={() => setSelectedExec(null)}
-              aria-label="Close executive bio"
-              className="absolute top-5 right-5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black text-white hover:border-red-600 hover:bg-red-600"
+              aria-label="Close executive bio modal"
+              className="sticky top-0 float-right z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/90 text-white transition-colors hover:border-red-600 hover:bg-red-600"
             >
               <CloseIcon className="w-4 h-4" />
             </button>
 
-            <span className="text-xs font-mono uppercase tracking-[0.22em] text-red-500">
-              {selectedExec.department}
-            </span>
-            <h3 className="mt-2 text-2xl font-black uppercase tracking-tight">
-              {selectedExec.name}
-            </h3>
-            <p className="text-sm font-mono text-zinc-400">
-              {selectedExec.title} • {selectedExec.location}
-            </p>
-            <p className="mt-5 text-sm leading-relaxed text-zinc-300">
-              {selectedExec.bio}
-            </p>
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+              {/* Portrait Column with Navigation Arrows */}
+              <div className="lg:col-span-5">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/15 bg-black">
+                  {selectedExec.image && (
+                    <Image
+                      src={
+                        activePhoto === "primary" || !selectedExec.secondaryImage
+                          ? selectedExec.image
+                          : selectedExec.secondaryImage
+                      }
+                      alt={`${selectedExec.name} portrait`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 360px"
+                      className="object-cover object-top"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
-            <div className="mt-6">
-              <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-2.5">
-                Core Mandate
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {selectedExec.focusAreas.map((area) => (
-                  <span
-                    key={area}
-                    className="rounded-full border border-red-600/40 bg-red-600/10 px-3.5 py-1 text-xs font-semibold text-red-300"
-                  >
-                    {area}
-                  </span>
-                ))}
+                  {selectedExec.secondaryImage &&
+                    selectedExec.secondaryImage !== selectedExec.image && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActivePhoto((prev) =>
+                              prev === "primary" ? "secondary" : "primary"
+                            )
+                          }
+                          aria-label="Previous executive photo"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-sm transition-all hover:border-red-600 hover:bg-red-600"
+                        >
+                          ←
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActivePhoto((prev) =>
+                              prev === "primary" ? "secondary" : "primary"
+                            )
+                          }
+                          aria-label="Next executive photo"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-sm transition-all hover:border-red-600 hover:bg-red-600"
+                        >
+                          →
+                        </button>
+                        <span className="absolute top-3.5 right-3.5 rounded-full border border-white/20 bg-black/75 px-2.5 py-1 text-[10px] font-mono text-zinc-200">
+                          {activePhoto === "primary" ? "1 / 2" : "2 / 2"}
+                        </span>
+                      </>
+                    )}
+
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-mono text-zinc-200">
+                    <span className="inline-flex items-center gap-1">
+                      <MapPinIcon className="w-3.5 h-3.5 text-red-500" />
+                      {selectedExec.location}
+                    </span>
+                    <span>{selectedExec.department}</span>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <div className="mt-7 flex gap-3 border-t border-white/10 pt-5">
-              <Link
-                href="/contact"
-                onClick={() => setSelectedExec(null)}
-                className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black transition-colors"
-              >
-                <span>Connect With Office</span>
-                <ArrowUpRightIcon className="w-3.5 h-3.5" />
-              </Link>
+              {/* Bio & Mandate Column */}
+              <div className="lg:col-span-7 space-y-6">
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-[0.22em] text-red-500">
+                    {selectedExec.title}
+                  </p>
+                  <h3 className="mt-1.5 text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
+                    {selectedExec.name}
+                  </h3>
+                </div>
+
+                <p className="text-sm leading-relaxed text-zinc-200 sm:text-base">
+                  {selectedExec.bio}
+                </p>
+
+                <div className="rounded-2xl border-l-4 border-red-600 bg-black/90 p-5 ring-1 ring-white/10">
+                  <h4 className="text-xs font-mono uppercase tracking-[0.22em] text-red-500">
+                    Core Mandate
+                  </h4>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {selectedExec.focusAreas.map((area) => (
+                      <span
+                        key={area}
+                        className="rounded-full border border-red-600/40 bg-red-600/10 px-3.5 py-1 text-xs font-semibold text-red-300"
+                      >
+                        {area}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    href="/contact"
+                    onClick={() => setSelectedExec(null)}
+                    className="inline-flex items-center gap-2 rounded-full bg-red-600 px-7 py-3.5 text-xs font-black uppercase tracking-[0.16em] text-white transition-all hover:bg-white hover:text-black"
+                  >
+                    <span>Connect With Office</span>
+                    <ArrowUpRightIcon className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>

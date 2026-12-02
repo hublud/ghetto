@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "ODDGHETTO. | Music & Creative Direction — Lagos, Nigeria",
+  title: "ODDGHETTO | Music & Creative Direction — Lagos, Nigeria",
   description:
     "Official home of Oddghetto and Lagos-based Afrobeat artiste Singsqurade. Creatives, Media, Executives, Services, Updates & Talent Submissions.",
 };

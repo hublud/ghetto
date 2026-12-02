@@ -12,7 +12,7 @@ import {
   PlayIcon,
 } from "./Icons";
 
-const FILTERS = ["All", "Single", "Visual", "Editorial"] as const;
+const FILTERS = ["All", "Single", "Visual"] as const;
 
 export function MediaShowcase({
   showHeader = true,
@@ -37,27 +37,23 @@ export function MediaShowcase({
   return (
     <section
       id="media"
-      className="relative border-t border-black/10 bg-white py-20 text-black sm:py-28"
+      className="relative border-t border-white/15 bg-[#050505] py-20 text-white sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showHeader && (
           <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.24em] text-red-600">
-                <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
-                03 / Discography & Visuals
-              </span>
-              <h2 className="mt-3 text-4xl font-black tracking-tight text-black uppercase sm:text-6xl">
+              <h2 className="text-4xl font-black tracking-tight text-white uppercase sm:text-6xl">
                 Media<span className="text-red-600">.</span>
               </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base">
-                Official releases, Lagos visual sessions, and studio editorials
-                from Singsqurade and the Oddghetto roster.
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+                Official releases and visuals from Singsqurade. Tap any artwork
+                to stream.
               </p>
             </div>
             <Link
               href="/media"
-              className="group inline-flex items-center gap-2 self-start rounded-full border border-black bg-black px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition-all hover:border-red-600 hover:bg-red-600 md:self-auto"
+              className="group inline-flex items-center gap-2 self-start rounded-full border border-white/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition-all hover:border-red-600 hover:bg-red-600 md:self-auto"
             >
               <span>Explore All Media</span>
               <ArrowUpRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -77,7 +73,7 @@ export function MediaShowcase({
                 className={`rounded-full px-5 py-2 text-xs font-bold uppercase tracking-[0.16em] transition-all ${
                   active
                     ? "bg-red-600 text-white shadow-sm"
-                    : "border border-zinc-300 bg-white text-zinc-700 hover:border-black hover:text-black"
+                    : "border border-white/20 bg-black text-zinc-300 hover:border-red-600 hover:text-white"
                 }`}
               >
                 {filter}
@@ -87,14 +83,14 @@ export function MediaShowcase({
         </div>
 
         {/* Media Cards Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((item) => {
             const isPlaying = playingId === item.id;
             const isExternal = item.streamingUrl.startsWith("http");
             return (
               <article
                 key={item.id}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 transition-all duration-300 hover:-translate-y-1 hover:border-red-600 hover:shadow-xl"
+                className="group flex flex-col overflow-hidden rounded-3xl border border-white/15 bg-zinc-950 transition-all duration-300 hover:-translate-y-1 hover:border-red-600 hover:shadow-2xl hover:shadow-red-950/25"
               >
                 <div className="relative aspect-square w-full overflow-hidden bg-black">
                   {isExternal ? (
@@ -162,11 +158,11 @@ export function MediaShowcase({
 
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
                       <span>{item.accentTag}</span>
                       <span>{item.duration}</span>
                     </div>
-                    <h3 className="mt-1.5 text-xl font-black uppercase tracking-tight text-black group-hover:text-red-600 transition-colors">
+                    <h3 className="mt-1.5 text-xl font-black uppercase tracking-tight text-white group-hover:text-red-500 transition-colors">
                       {isExternal ? (
                         <a
                           href={item.streamingUrl}
@@ -180,10 +176,10 @@ export function MediaShowcase({
                         item.title
                       )}
                     </h3>
-                    <p className="text-xs font-bold uppercase tracking-wider text-zinc-600">
+                    <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
                       {item.artist}
                     </p>
-                    <p className="mt-3 text-xs leading-relaxed text-zinc-600 line-clamp-3">
+                    <p className="mt-3 text-xs leading-relaxed text-zinc-400 line-clamp-3">
                       {item.description}
                     </p>
                   </div>
@@ -193,7 +189,7 @@ export function MediaShowcase({
                       href={item.streamingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-red-600 hover:text-black transition-colors"
+                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-red-500 hover:text-white transition-colors"
                     >
                       <span>Stream Music</span>
                       <ArrowUpRightIcon className="w-3.5 h-3.5" />
@@ -201,7 +197,7 @@ export function MediaShowcase({
                   )}
 
                   {isPlaying && (
-                    <div className="mt-4 rounded-xl bg-black px-3 py-2 text-white">
+                    <div className="mt-4 rounded-xl border border-white/10 bg-black px-3 py-2 text-white">
                       <div className="flex items-center justify-between text-[10px] font-mono text-red-400">
                         <span className="inline-flex items-center gap-1.5">
                           <DiscIcon className="w-3.5 h-3.5 animate-spin" />

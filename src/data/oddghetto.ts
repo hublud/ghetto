@@ -50,6 +50,7 @@ export interface Executive {
   focusAreas: string[];
   initials: string;
   image?: string;
+  secondaryImage?: string;
 }
 
 export interface UpdatePost {
@@ -278,135 +279,24 @@ export const MEDIA_RELEASES: MediaRelease[] = [
     accentTag: "Music & Visual",
     streamingUrl: "https://ffm.to/odd-1mli",
   },
-  {
-    id: "studio-portraits",
-    title: "Crimson Studio Series",
-    artist: "Singsqurade",
-    artistSlug: "singsqurade",
-    type: "Editorial",
-    year: "2026",
-    duration: "Gallery",
-    coverImage: "/images/singsqurade-portrait-front.jpeg",
-    description:
-      "Official Oddghetto press & editorial lookbook framing Singsqurade in signature Crimson Red, Black, and White ahead of upcoming live showcases.",
-    credits: "Art Direction by Oddghetto • Photography Archive",
-    featuredTrack: "Press Kit & Stills",
-    accentTag: "Editorial",
-    streamingUrl: "/creatives/singsqurade",
-  },
 ];
 
 export const EXECUTIVES: Executive[] = [
   {
-    id: "exec-founder",
-    name: "Founder & Executive Director",
-    title: "Founder / Chief Executive",
-    department: "Executive Leadership",
-    location: "Lagos, Nigeria",
-    bio: "Leads Oddghetto's overarching vision, label strategy, and global partnerships—building sustainable infrastructure for independent Afrobeat talent out of Lagos.",
-    focusAreas: ["Label Vision", "Global Partnerships", "Executive Strategy"],
-    initials: "01",
-    image: "/images/placeholders/exec-avatar.svg",
-  },
-  {
-    id: "exec-creative",
-    name: "Head of Music & Creative Direction",
-    title: "VP, A&R and Creative Direction",
-    department: "Music & Creative",
-    location: "Lagos, Nigeria",
-    bio: "Oversees sonic curation, visual storytelling, and release rollouts across the Oddghetto roster, ensuring every project carries raw emotional truth.",
-    focusAreas: ["A&R Curation", "Visual Identity", "Release Rollouts"],
-    initials: "02",
-    image: "/images/placeholders/exec-avatar.svg",
-  },
-  {
-    id: "exec-ops",
-    name: "Head of Operations & Talent",
-    title: "Chief Operating Officer",
-    department: "Operations & Management",
-    location: "Lagos • London",
-    bio: "Manages touring logistics, brand activations, publishing administration, and Oddghetto's talent incubation pipeline.",
-    focusAreas: ["Publishing & Sync", "Live Touring", "Brand Deals"],
-    initials: "03",
-    image: "/images/placeholders/exec-avatar.svg",
-  },
-  {
-    id: "exec-media",
-    name: "Director of Media & Culture",
-    title: "Head of Digital & PR",
-    department: "Media & Communications",
-    location: "Lagos, Nigeria",
-    bio: "Drives press coverage, digital community growth, and documentary content connecting Oddghetto artistes with fans worldwide.",
-    focusAreas: ["Editorial PR", "Digital Campaigns", "Fan Community"],
-    initials: "04",
-    image: "/images/placeholders/exec-avatar.svg",
-  },
-];
-
-export const MEDIA_PLACEHOLDERS: MediaRelease[] = [
-  {
-    id: "media-placeholder-1",
-    title: "Music Visual 01",
-    artist: "Oddghetto Media",
-    artistSlug: "singsqurade",
-    type: "Visual",
-    year: "2026",
-    duration: "Placeholder",
-    coverImage: "/images/placeholders/media-1.svg",
-    description:
-      "Placeholder media visual slot. Ready to be updated with official music videos and visualizers.",
-    credits: "Oddghetto Media Archive",
-    featuredTrack: "Media Placeholder 01",
-    accentTag: "Visual Slot",
-    streamingUrl: "/media",
-  },
-  {
-    id: "media-placeholder-2",
-    title: "Live Session 02",
-    artist: "Oddghetto Media",
-    artistSlug: "singsqurade",
-    type: "Single",
-    year: "2026",
-    duration: "Placeholder",
-    coverImage: "/images/placeholders/media-2.svg",
-    description:
-      "Placeholder audio & live performance slot. Ready to link directly to your upcoming releases.",
-    credits: "Oddghetto Sound Desk",
-    featuredTrack: "Media Placeholder 02",
-    accentTag: "Audio Slot",
-    streamingUrl: "/media",
-  },
-  {
-    id: "media-placeholder-3",
-    title: "Press Editorial 03",
-    artist: "Oddghetto Media",
-    artistSlug: "singsqurade",
-    type: "Editorial",
-    year: "2026",
-    duration: "Placeholder",
-    coverImage: "/images/placeholders/media-3.svg",
-    description:
-      "Placeholder press & editorial gallery slot for behind-the-scenes photography and lookbooks.",
-    credits: "Oddghetto Editorial",
-    featuredTrack: "Media Placeholder 03",
-    accentTag: "Editorial Slot",
-    streamingUrl: "/media",
-  },
-  {
-    id: "media-placeholder-4",
-    title: "Studio Archive 04",
-    artist: "Oddghetto Media",
-    artistSlug: "singsqurade",
-    type: "Single",
-    year: "2026",
-    duration: "Placeholder",
-    coverImage: "/images/placeholders/media-4.svg",
-    description:
-      "Placeholder studio archive slot for unreleased previews, stems, and documentary clips.",
-    credits: "Oddghetto Studios Lagos",
-    featuredTrack: "Media Placeholder 04",
-    accentTag: "Archive Slot",
-    streamingUrl: "/media",
+    id: "sara-gonzalez",
+    name: "Sara Gonzalez",
+    title: "Partner & Mgt",
+    department: "Partner & Management",
+    location: "Global • Lagos",
+    bio: "Sara Gonzalez leads partnerships, talent management, and strategic operations at Oddghetto—guiding artiste positioning, global collaborations, and long-term career infrastructure.",
+    focusAreas: [
+      "Partner & Management",
+      "Global Partnerships",
+      "Talent Strategy",
+    ],
+    initials: "SG",
+    image: "/images/sara-gonzalez-1.jpg",
+    secondaryImage: "/images/sara-gonzalez-2.jpg",
   },
 ];
 
