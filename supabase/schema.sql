@@ -160,7 +160,7 @@ INSERT INTO public.creatives (
   'singsqurade',
   'singsqurade',
   'Singsqurade',
-  'Afrobeat Working Artiste',
+  'Music Artist',
   'Lagos, Nigeria',
   'Afrobeat • Soul • Alté',
   TRUE,

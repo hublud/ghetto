@@ -41,12 +41,12 @@ export function CreativesShowcase({
   return (
     <section
       id="creatives"
-      className="relative border-t border-white/15 bg-black py-20 sm:py-28"
+      className="relative bg-[#050505] py-10 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showAllHeader && (
-          <div className="mb-14">
-            <h2 className="text-4xl font-black tracking-tight text-white uppercase sm:text-6xl">
+          <div className="mb-6 sm:mb-10">
+            <h2 className="text-2xl font-black tracking-tight text-white uppercase sm:text-4xl">
               Creatives<span className="text-red-600">.</span>
             </h2>
           </div>
@@ -93,7 +93,7 @@ export function CreativesShowcase({
                     <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-red-400">
                       {creative.role}
                     </p>
-                    <h3 className="mt-1 text-3xl font-black uppercase tracking-tight text-white group-hover:text-red-500 transition-colors">
+                    <h3 className="mt-1 text-xl font-black uppercase tracking-tight text-white group-hover:text-red-500 transition-colors sm:text-2xl">
                       {creative.name}
                     </h3>
                     <span className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300">

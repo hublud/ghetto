@@ -37,32 +37,28 @@ export function MediaShowcase({
   return (
     <section
       id="media"
-      className="relative border-t border-white/15 bg-[#050505] py-20 text-white sm:py-28"
+      className="relative bg-[#050505] py-10 text-white sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showHeader && (
-          <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="mb-6 sm:mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <h2 className="text-4xl font-black tracking-tight text-white uppercase sm:text-6xl">
-                Media<span className="text-red-600">.</span>
+              <h2 className="text-2xl font-black tracking-tight text-white uppercase sm:text-4xl">
+                Releases<span className="text-red-600">.</span>
               </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-                Official releases and visuals from Singsqurade. Tap any artwork
-                to stream.
-              </p>
             </div>
             <Link
               href="/media"
-              className="group inline-flex items-center gap-2 self-start rounded-full border border-white/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition-all hover:border-red-600 hover:bg-red-600 md:self-auto"
+              className="group inline-flex items-center gap-2 self-start rounded-full border border-white/25 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-white transition-all hover:border-red-600 hover:bg-red-600 md:self-auto"
             >
-              <span>Explore All Media</span>
+              <span>Explore All Releases</span>
               <ArrowUpRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
         )}
 
         {/* Filter Bar */}
-        <div className="mb-10 flex flex-wrap items-center gap-2.5">
+        <div className="mb-6 flex flex-wrap items-center gap-2.5">
           {FILTERS.map((filter) => {
             const active = activeFilter === filter;
             return (
@@ -178,9 +174,6 @@ export function MediaShowcase({
                     </h3>
                     <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
                       {item.artist}
-                    </p>
-                    <p className="mt-3 text-xs leading-relaxed text-zinc-400 line-clamp-3">
-                      {item.description}
                     </p>
                   </div>
 

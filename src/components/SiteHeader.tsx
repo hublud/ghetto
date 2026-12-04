@@ -232,43 +232,25 @@ export function SiteHeader() {
               </button>
 
               {dropdownOpen && (
-                <div className="absolute right-0 mt-3 w-[360px] rounded-2xl border border-white/15 bg-zinc-950/98 p-3 shadow-2xl shadow-black/90 backdrop-blur-xl">
-                  <div className="flex items-center justify-between px-3 pb-2 mb-2 border-b border-white/10">
-                    <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-red-500">
-                      Menu
-                    </span>
-                    <span className="text-[11px] font-mono text-zinc-500">
-                      06 Categories
-                    </span>
-                  </div>
+                <div className="absolute right-0 mt-3 w-64 rounded-2xl border border-white/15 bg-zinc-950/98 p-2.5 shadow-2xl shadow-black/90 backdrop-blur-xl">
                   <div className="flex flex-col gap-1">
-                    {DROPDOWN_CATEGORIES.map((item, idx) => {
+                    {DROPDOWN_CATEGORIES.map((item) => {
                       const active = pathname === item.href;
                       return (
                         <Link
                           key={item.href}
                           href={item.href}
                           onClick={closeAllMenus}
-                          className={`group flex items-start justify-between rounded-xl px-3 py-2.5 transition-colors ${
+                          className={`group flex items-center justify-between rounded-xl px-3.5 py-2.5 transition-colors ${
                             active
                               ? "bg-red-600/15 border border-red-600/40"
                               : "hover:bg-white/5 border border-transparent"
                           }`}
                         >
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <span className="text-[10px] font-mono text-red-500">
-                                0{idx + 1}
-                              </span>
-                              <span className="text-sm font-bold tracking-wide text-white group-hover:text-red-400 transition-colors">
-                                {item.label}
-                              </span>
-                            </div>
-                            <p className="mt-0.5 text-xs text-zinc-400 pl-5">
-                              {item.subtitle}
-                            </p>
-                          </div>
-                          <ArrowUpRightIcon className="w-4 h-4 text-zinc-500 group-hover:text-red-500 mt-0.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          <span className="text-sm font-bold tracking-wide text-white group-hover:text-red-400 transition-colors">
+                            {item.label}
+                          </span>
+                          <ArrowUpRightIcon className="w-4 h-4 text-zinc-500 group-hover:text-red-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </Link>
                       );
                     })}
@@ -303,24 +285,16 @@ export function SiteHeader() {
                 Menu
               </p>
               <div className="divide-y divide-white/10 rounded-2xl border border-white/15 bg-zinc-950">
-                {DROPDOWN_CATEGORIES.map((item, idx) => (
+                {DROPDOWN_CATEGORIES.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={closeAllMenus}
                     className="flex items-center justify-between px-4 py-3.5 hover:bg-white/5"
                   >
-                    <div>
-                      <span className="text-xs font-mono text-red-500 mr-2">
-                        0{idx + 1}
-                      </span>
-                      <span className="text-sm font-bold text-white">
-                        {item.label}
-                      </span>
-                      <p className="text-xs text-zinc-400 mt-0.5">
-                        {item.subtitle}
-                      </p>
-                    </div>
+                    <span className="text-sm font-bold text-white">
+                      {item.label}
+                    </span>
                     <ArrowUpRightIcon className="w-4 h-4 text-zinc-400" />
                   </Link>
                 ))}
