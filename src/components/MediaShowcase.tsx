@@ -12,7 +12,7 @@ import {
   PlayIcon,
 } from "./Icons";
 
-const FILTERS = ["All", "Single", "Visual"] as const;
+const FILTERS = ["All", "Audio", "Visual"] as const;
 
 export function MediaShowcase({
   showHeader = true,
@@ -27,7 +27,11 @@ export function MediaShowcase({
 
   const filtered = useMemo(() => {
     if (activeFilter === "All") return releases;
-    return releases.filter((item) => item.type === activeFilter);
+    return releases.filter(
+      (item) =>
+        item.type === activeFilter ||
+        (activeFilter === "Audio" && item.type === "Single")
+    );
   }, [activeFilter, releases]);
 
   const togglePlay = (id: string) => {
@@ -121,7 +125,7 @@ export function MediaShowcase({
 
                   <div className="pointer-events-none absolute top-3.5 left-3.5 right-3.5 z-10 flex items-center justify-between">
                     <span className="rounded-full bg-black/85 px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-white border border-white/15">
-                      {item.type}
+                      {item.type === "Single" ? "Audio" : item.type}
                     </span>
                     <span className="rounded-full bg-red-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                       {item.year}

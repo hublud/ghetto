@@ -29,7 +29,7 @@ export interface MediaRelease {
   title: string;
   artist: string;
   artistSlug: string;
-  type: "Single" | "EP" | "Visual" | "Editorial";
+  type: "Audio" | "Single" | "EP" | "Visual" | "Editorial";
   year: string;
   duration: string;
   coverImage: string;
@@ -112,6 +112,12 @@ export const BRAND = {
   pressEmail: "press@oddghetto.com",
   logoImage: "/images/og-logo.jpeg",
   musicHubUrl: "https://ffm.to/odd-1mli",
+  socials: {
+    x: "https://x.com/oddghetto?s=11",
+    tiktok: "https://www.tiktok.com/@oddghetto?_r=1&_t=ZS-9BwV2bxdbqm",
+    instagram:
+      "https://www.instagram.com/oddghetto?hvrq=OWN6ZndpcTltNDh1",
+  },
 };
 
 export const HOME_CATEGORIES = [
@@ -236,7 +242,7 @@ export const MEDIA_RELEASES: MediaRelease[] = [
     title: "Odd",
     artist: "Singsqurade",
     artistSlug: "singsqurade",
-    type: "Single",
+    type: "Audio",
     year: "2026",
     duration: "02:58",
     coverImage: "/images/release-odd.jpeg",
@@ -252,7 +258,7 @@ export const MEDIA_RELEASES: MediaRelease[] = [
     title: "Deliver Me",
     artist: "Singsqurade",
     artistSlug: "singsqurade",
-    type: "Single",
+    type: "Audio",
     year: "2025",
     duration: "03:14",
     coverImage: "/images/release-deliver-me.jpeg",
@@ -278,6 +284,51 @@ export const MEDIA_RELEASES: MediaRelease[] = [
     featuredTrack: "Fever (Lagos Session)",
     accentTag: "Music & Visual",
     streamingUrl: "https://ffm.to/odd-1mli",
+  },
+  {
+    id: "yt-visual-1",
+    title: "YouTube Visual I",
+    artist: "Singsqurade",
+    artistSlug: "singsqurade",
+    type: "Visual",
+    year: "2026",
+    duration: "YouTube",
+    coverImage: "https://img.youtube.com/vi/7tMaoqVNVPs/hqdefault.jpg",
+    description: "Official Singsqurade visual release on YouTube.",
+    credits: "Performed by Singsqurade • Oddghetto",
+    featuredTrack: "YouTube Visual I",
+    accentTag: "YouTube",
+    streamingUrl: "https://youtu.be/7tMaoqVNVPs?si=wJB6Wpw316VohiFt",
+  },
+  {
+    id: "yt-visual-2",
+    title: "YouTube Visual II",
+    artist: "Singsqurade",
+    artistSlug: "singsqurade",
+    type: "Visual",
+    year: "2026",
+    duration: "YouTube",
+    coverImage: "https://img.youtube.com/vi/L445treqpLE/hqdefault.jpg",
+    description: "Official Singsqurade visual release on YouTube.",
+    credits: "Performed by Singsqurade • Oddghetto",
+    featuredTrack: "YouTube Visual II",
+    accentTag: "YouTube",
+    streamingUrl: "https://youtu.be/L445treqpLE?si=so6_tiRXSCAaaRTq",
+  },
+  {
+    id: "fb-visual-1",
+    title: "Facebook Feature",
+    artist: "Singsqurade",
+    artistSlug: "singsqurade",
+    type: "Visual",
+    year: "2026",
+    duration: "Facebook",
+    coverImage: "/images/singsqurade-portrait-front.jpeg",
+    description: "Official Singsqurade video feature on Facebook.",
+    credits: "Performed by Singsqurade • Oddghetto",
+    featuredTrack: "Facebook Feature",
+    accentTag: "Facebook",
+    streamingUrl: "https://www.facebook.com/share/1ALuppUkYP/?mibextid=wwXIfr",
   },
 ];
 

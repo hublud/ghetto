@@ -1,7 +1,7 @@
 import React from "react";
 import { BrandLogo } from "./BrandLogo";
 import { SocialLinks } from "./SocialLinks";
-import { BRAND, CREATIVES } from "@/data/oddghetto";
+import { BRAND } from "@/data/oddghetto";
 
 export function SiteFooter() {
   return (
@@ -27,7 +27,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <SocialLinks socials={CREATIVES[0].socials} />
+          <SocialLinks socials={BRAND.socials} />
         </div>
 
         {/* Bottom Copyright */}
