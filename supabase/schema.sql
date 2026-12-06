@@ -217,7 +217,7 @@ INSERT INTO public.media_releases (
   cover_image, description, credits, featured_track, accent_tag, streaming_url, sort_order
 ) VALUES
 (
-  'odd', 'Odd', 'Singsqurade', 'singsqurade', 'Audio', '2026', '02:58',
+  'odd', 'Odd', 'Singsqurade', 'singsqurade', 'Audio', '2025', '02:58',
   '/images/release-odd.jpeg',
   'An unfiltered monochrome confession rooted in Lagos grit and soulful cadence. Singsqurade strips away the noise to deliver pure emotion over hypnotic Afrobeat percussion.',
   'Performed by Singsqurade • Released via Oddghetto',
@@ -231,32 +231,25 @@ INSERT INTO public.media_releases (
   'Deliver Me', 'Fan Favorite', 'https://ffm.to/odd-1mli', 2
 ),
 (
-  'fever', 'Fever', 'Singsqurade', 'singsqurade', 'Visual', '2025', '03:06',
+  'fever', 'Fever', 'Singsqurade', 'singsqurade', 'Audio', '2025', '03:06',
   '/images/release-fever.jpeg',
   'Captured on the warm streets of Lagos, Fever channels raw romantic tension and unmistakable rhythm—where street realism meets soulful Afrobeat warmth.',
   'Performed by Singsqurade • Visual Direction by Oddghetto',
   'Fever (Lagos Session)', 'Music & Visual', 'https://ffm.to/odd-1mli', 3
 ),
 (
-  'yt-visual-1', 'YouTube Visual I', 'Singsqurade', 'singsqurade', 'Visual', '2026', 'YouTube',
+  'yt-visual-1', 'Deliver me (visualizer)', 'Singsqurade', 'singsqurade', 'Visual', '2025', 'YouTube',
   'https://img.youtube.com/vi/7tMaoqVNVPs/hqdefault.jpg',
   'Official Singsqurade visual release on YouTube.',
   'Performed by Singsqurade • Oddghetto',
-  'YouTube Visual I', 'YouTube', 'https://youtu.be/7tMaoqVNVPs?si=wJB6Wpw316VohiFt', 4
+  'Deliver me (visualizer)', 'YouTube', 'https://youtu.be/7tMaoqVNVPs?si=wJB6Wpw316VohiFt', 4
 ),
 (
-  'yt-visual-2', 'YouTube Visual II', 'Singsqurade', 'singsqurade', 'Visual', '2026', 'YouTube',
+  'yt-visual-2', 'Fever (visualizer)', 'Singsqurade', 'singsqurade', 'Visual', '2025', 'YouTube',
   'https://img.youtube.com/vi/L445treqpLE/hqdefault.jpg',
   'Official Singsqurade visual release on YouTube.',
   'Performed by Singsqurade • Oddghetto',
-  'YouTube Visual II', 'YouTube', 'https://youtu.be/L445treqpLE?si=so6_tiRXSCAaaRTq', 5
-),
-(
-  'fb-visual-1', 'Facebook Feature', 'Singsqurade', 'singsqurade', 'Visual', '2026', 'Facebook',
-  '/images/singsqurade-portrait-front.jpeg',
-  'Official Singsqurade video feature on Facebook.',
-  'Performed by Singsqurade • Oddghetto',
-  'Facebook Feature', 'Facebook', 'https://www.facebook.com/share/1ALuppUkYP/?mibextid=wwXIfr', 6
+  'Fever (visualizer)', 'YouTube', 'https://youtu.be/L445treqpLE?si=so6_tiRXSCAaaRTq', 5
 )
 ON CONFLICT (id) DO NOTHING;
 

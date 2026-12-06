@@ -32,7 +32,7 @@ export function SiteFooter() {
 
         {/* Bottom Copyright */}
         <div className="mt-10 border-t border-white/10 pt-6 text-xs text-zinc-500">
-          <p>© 2026 Oddghetto Global. All rights reserved.</p>
+          <p>© 2026 OG LTD. All rights reserved.</p>
         </div>
       </div>
     </footer>
