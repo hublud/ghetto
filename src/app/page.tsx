@@ -9,7 +9,6 @@ import {
 import { CreativesShowcase } from "@/components/CreativesShowcase";
 import { ExecutivesGrid } from "@/components/ExecutivesGrid";
 import { MediaShowcase } from "@/components/MediaShowcase";
-import { MediaTeamSection } from "@/components/MediaTeamSection";
 
 export default async function HomePage() {
   const [creatives, executives, releases] = await Promise.all([
@@ -41,9 +40,6 @@ export default async function HomePage() {
 
       {/* 4. RELEASES */}
       <MediaShowcase releases={releases} />
-
-      {/* 5. MEDIA TEAM */}
-      <MediaTeamSection />
     </div>
   );
 }
