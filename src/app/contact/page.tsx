@@ -20,13 +20,23 @@ export default function ContactPage() {
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [mailtoHref, setMailtoHref] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
     setSuccessMsg(null);
+    setMailtoHref(null);
     setErrorMsg(null);
+
+    const subject = encodeURIComponent(`[${department}] Inquiry from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nDepartment: ${department}${
+        organization ? `\nOrganization: ${organization}` : ""
+      }\n\n${message}`
+    );
+    const mailtoUrl = `mailto:sara.gonzalez@oddghetto.com?cc=franklyn@oddghetto.com&subject=${subject}&body=${body}`;
 
     try {
       const res = await fetch("/api/contact", {
@@ -40,13 +50,18 @@ export default function ContactPage() {
           message,
         }),
       });
-      const data = (await res.json()) as { message?: string; error?: string };
+      const data = (await res.json()) as {
+        message?: string;
+        error?: string;
+      };
       if (!res.ok) {
         setErrorMsg(data.error || "Unable to send inquiry.");
       } else {
         setSuccessMsg(
-          data.message || "Thank you. The Oddghetto desk will respond shortly."
+          data.message || "Thank you. Opening your email client to send to Sara (CC: Franklyn)."
         );
+        setMailtoHref(mailtoUrl);
+        window.location.href = mailtoUrl;
         setName("");
         setEmail("");
         setOrganization("");
@@ -218,9 +233,20 @@ export default function ContactPage() {
                 )}
 
                 {successMsg && (
-                  <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-xs text-white">
-                    <CheckIcon className="w-4 h-4 text-red-500 shrink-0" />
-                    <span>{successMsg}</span>
+                  <div className="space-y-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-xs text-white">
+                    <div className="flex items-center gap-2">
+                      <CheckIcon className="w-4 h-4 text-red-500 shrink-0" />
+                      <span>{successMsg}</span>
+                    </div>
+                    {mailtoHref && (
+                      <a
+                        href={mailtoHref}
+                        className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-red-400 underline underline-offset-4 hover:text-white"
+                      >
+                        <span>Also open in your email app (To: Sara, CC: Franklyn)</span>
+                        <ArrowUpRightIcon className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                   </div>
                 )}
 

@@ -221,7 +221,7 @@ export function MediaShowcase({
           role="dialog"
           aria-modal="true"
         >
-          <div className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 bg-zinc-950 text-white shadow-2xl">
+          <div className="relative w-full max-w-2xl overflow-hidden rounded-3xl sm:border sm:border-white/15 bg-zinc-950 text-white shadow-2xl">
             <button
               type="button"
               onClick={() => setSelectedMedia(null)}

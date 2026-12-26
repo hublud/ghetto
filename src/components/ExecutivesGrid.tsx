@@ -119,7 +119,7 @@ export function ExecutivesGrid({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/15 bg-zinc-950 p-6 text-white shadow-2xl sm:p-10"
+            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl sm:border sm:border-white/15 bg-zinc-950 p-6 text-white shadow-2xl sm:p-10"
           >
             <button
               type="button"

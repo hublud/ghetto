@@ -2,64 +2,21 @@
 
 import React, { useState } from "react";
 import { OPEN_ROLES } from "@/data/oddghetto";
-import { ArrowUpRightIcon, CheckIcon, MapPinIcon } from "@/components/Icons";
+import { ArrowUpRightIcon, MapPinIcon } from "@/components/Icons";
 
 export default function JoinOddghettoPage() {
   const [selectedRole, setSelectedRole] = useState(OPEN_ROLES[0].title);
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [location, setLocation] = useState("");
-  const [portfolioUrl, setPortfolioUrl] = useState("");
-  const [notes, setNotes] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitting(true);
-    setStatusMessage(null);
-    setErrorMessage(null);
-
-    try {
-      const res = await fetch("/api/join", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName,
-          email,
-          track: selectedRole,
-          portfolioUrl,
-          location,
-          notes,
-        }),
-      });
-      const data = (await res.json()) as { message?: string; error?: string };
-      if (!res.ok) {
-        setErrorMessage(data.error || "Unable to submit application.");
-      } else {
-        setStatusMessage(
-          data.message || "Your submission has been logged with Oddghetto."
-        );
-        setFullName("");
-        setEmail("");
-        setLocation("");
-        setPortfolioUrl("");
-        setNotes("");
-      }
-    } catch {
-      setErrorMessage("Network error while submitting. Please try again.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  const mailtoHref = `mailto:sara.gonzalez@oddghetto.com?subject=${encodeURIComponent(
+    `[Join Oddghetto] ${selectedRole}`
+  )}`;
 
   return (
     <div className="bg-[#050505] pt-28 pb-24 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="border-b border-white/15 pb-12">
           <span className="text-xs font-mono uppercase tracking-[0.24em] text-red-500">
-            Careers, Demos & Accelerator
+            Careers, Demos &amp; Accelerator
           </span>
           <h1 className="mt-3 text-5xl font-black uppercase tracking-tight sm:text-7xl">
             Join Oddghetto<span className="text-red-600">.</span>
@@ -75,7 +32,7 @@ export default function JoinOddghettoPage() {
           {/* Open Tracks */}
           <div className="lg:col-span-6 space-y-5">
             <h2 className="text-xs font-mono uppercase tracking-[0.22em] text-red-500">
-              Open Tracks & Opportunities
+              Open Tracks &amp; Opportunities
             </h2>
             {OPEN_ROLES.map((role) => {
               const active = selectedRole === role.title;
@@ -118,113 +75,38 @@ export default function JoinOddghettoPage() {
             })}
           </div>
 
-          {/* Application Form */}
+          {/* Direct Mailto Button */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-white/15 bg-zinc-950 p-7 sm:p-10">
-              <span className="text-xs font-mono uppercase tracking-[0.22em] text-red-500">
-                Direct Submission
-              </span>
-              <h2 className="mt-2 text-2xl font-black uppercase tracking-tight">
-                Send Your Demo or Portfolio
-              </h2>
-              <p className="mt-2 text-xs text-zinc-400">
-                Selected track:{" "}
-                <strong className="text-white">{selectedRole}</strong>
+            <div className="rounded-3xl border border-white/15 bg-zinc-950 p-7 sm:p-10 space-y-6">
+              <div>
+                <span className="text-xs font-mono uppercase tracking-[0.22em] text-red-500">
+                  Direct Submission
+                </span>
+                <h2 className="mt-2 text-2xl font-black uppercase tracking-tight">
+                  Send Your Demo or Portfolio
+                </h2>
+                <p className="mt-2 text-xs text-zinc-400">
+                  Selected track:{" "}
+                  <strong className="text-white">{selectedRole}</strong>
+                </p>
+              </div>
+
+              <p className="text-sm leading-relaxed text-zinc-300">
+                Tap below to email your demo, portfolio, or introduction
+                directly to{" "}
+                <strong className="text-white">
+                  sara.gonzalez@oddghetto.com
+                </strong>
+                .
               </p>
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
-                    Full Name / Stage Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Adebayo Ade"
-                    className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 focus:border-red-600 focus:outline-none"
-                  />
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@domain.com"
-                      className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 focus:border-red-600 focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
-                      City / Location
-                    </label>
-                    <input
-                      type="text"
-                      value={location}
-                      onChange={(e) => setLocation(e.target.value)}
-                      placeholder="Lagos, Nigeria"
-                      className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 focus:border-red-600 focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
-                    Demo / Portfolio / Social Link
-                  </label>
-                  <input
-                    type="url"
-                    value={portfolioUrl}
-                    onChange={(e) => setPortfolioUrl(e.target.value)}
-                    placeholder="https://soundcloud.com/... or Google Drive / IG link"
-                    className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 focus:border-red-600 focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
-                    Tell Us About Your Craft
-                  </label>
-                  <textarea
-                    rows={4}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Share your sound, experience, or why you want to build with Oddghetto..."
-                    className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 focus:border-red-600 focus:outline-none"
-                  />
-                </div>
-
-                {errorMessage && (
-                  <p className="rounded-xl border border-red-600/50 bg-red-600/15 px-4 py-3 text-xs text-red-300">
-                    {errorMessage}
-                  </p>
-                )}
-
-                {statusMessage && (
-                  <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-xs text-white">
-                    <CheckIcon className="w-4 h-4 text-red-500 shrink-0" />
-                    <span>{statusMessage}</span>
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-red-600 px-7 py-4 text-xs font-black uppercase tracking-[0.16em] text-white transition-all hover:bg-white hover:text-black disabled:opacity-60"
-                >
-                  <span>
-                    {submitting ? "Submitting..." : "Submit to Oddghetto"}
-                  </span>
-                  <ArrowUpRightIcon className="w-4 h-4" />
-                </button>
-              </form>
+              <a
+                href={mailtoHref}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-red-600 px-7 py-4 text-xs font-black uppercase tracking-[0.16em] text-white transition-all hover:bg-white hover:text-black"
+              >
+                <span>Email Sara Gonzalez</span>
+                <ArrowUpRightIcon className="w-4 h-4" />
+              </a>
             </div>
           </div>
         </div>
