@@ -322,15 +322,15 @@ export const MEDIA_RELEASES: MediaRelease[] = [
 export const EXECUTIVES: Executive[] = [
   {
     id: "sara-gonzalez",
-    name: "Sara Gonzalez",
-    title: "Partner & Mgt",
+    name: "Sara Ayala Gonzalez",
+    title: "International Business Development & Creative Management",
     department: "Partner & Management",
-    location: "Global • Lagos",
-    bio: "Sara Gonzalez leads partnerships, talent management, and strategic operations at Oddghetto—guiding artiste positioning, global collaborations, and long-term career infrastructure.",
+    location: "Belgium • Global",
+    bio: "A Colombian-born creative entrepreneur based in Belgium, Sara is driven by passion, purpose and the power of human connection.\n\nWith experience in event management, communications, artist development and community building, she is dedicated to breaking cultural barriers and creating meaningful opportunities for creatives across the globe.\n\nThrough Odd Ghetto, she aims to build bridges between Africa, Europe and beyond, giving emerging talents a voice while celebrating established creatives across all forms of art.\n\nShe believes that talent has no borders, creativity has no limits, and opportunities should never be defined by someone's background.\n\nFor Sara, it is more than business, it is about purpose, empowerment, authenticity and creating a lasting impact.",
     focusAreas: [
-      "Partner & Management",
-      "Global Partnerships",
-      "Talent Strategy",
+      "Event Management",
+      "Artist Development",
+      "Community Building",
     ],
     initials: "SG",
     image: "/images/sara-gonzalez-1.jpg",

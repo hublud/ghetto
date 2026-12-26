@@ -203,7 +203,7 @@ export function ExecutivesGrid({
                   </h3>
                 </div>
 
-                <p className="text-sm leading-relaxed text-zinc-200 sm:text-base">
+                <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-200 sm:text-base">
                   {selectedExec.bio}
                 </p>
 
