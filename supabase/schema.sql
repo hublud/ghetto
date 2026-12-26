@@ -257,7 +257,7 @@ INSERT INTO public.executives (
   id, name, title, department, location, bio, focus_areas, initials, image, secondary_image, sort_order
 ) VALUES
 (
-  'sara-gonzalez', 'Sara Ayala Gonzalez', 'International Business Development & Creative Management',
+  'sara-gonzalez', 'Sara Ayala Gonzalez', 'Partner & Mgt',
   'Partner & Management', 'Belgium • Global',
   E'A Colombian-born creative entrepreneur based in Belgium, Sara is driven by passion, purpose and the power of human connection.\n\nWith experience in event management, communications, artist development and community building, she is dedicated to breaking cultural barriers and creating meaningful opportunities for creatives across the globe.\n\nThrough Odd Ghetto, she aims to build bridges between Africa, Europe and beyond, giving emerging talents a voice while celebrating established creatives across all forms of art.\n\nShe believes that talent has no borders, creativity has no limits, and opportunities should never be defined by someone''s background.\n\nFor Sara, it is more than business, it is about purpose, empowerment, authenticity and creating a lasting impact.',
   '["Event Management", "Artist Development", "Community Building"]'::jsonb,
