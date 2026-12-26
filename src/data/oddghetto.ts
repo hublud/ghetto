@@ -107,9 +107,9 @@ export const BRAND = {
   heroSubheadline:
     "Oddghetto is an independent Afrobeat music & creative direction powerhouse amplifying authentic voices from the heart of Lagos, Nigeria.",
   location: "Lagos, Nigeria",
-  email: "Info@oddghetto.com",
-  bookingsEmail: "Submissions@oddghetto.com",
-  pressEmail: "press@oddghetto.com",
+  email: "franklyn@oddghetto.com",
+  bookingsEmail: "sara.gonzalez@oddghetto.com",
+  pressEmail: "sara.gonzalez@oddghetto.com",
   logoImage: "/images/og-logo.jpeg",
   musicHubUrl: "https://ffm.to/odd-1mli",
   socials: {
