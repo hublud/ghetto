@@ -196,7 +196,7 @@ export function ExecutivesGrid({
               <div className="lg:col-span-7 space-y-6">
                 <div>
                   <p className="text-xs font-mono uppercase tracking-[0.22em] text-red-500">
-                    {selectedExec.title}
+                    {selectedExec.modalTitle ?? selectedExec.title}
                   </p>
                   <h3 className="mt-1.5 text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
                     {selectedExec.name}
