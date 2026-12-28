@@ -335,8 +335,7 @@ export const EXECUTIVES: Executive[] = [
       "Community Building",
     ],
     initials: "SG",
-    image: "/images/sara-gonzalez-1.jpg",
-    secondaryImage: "/images/sara-gonzalez-2.jpg",
+    image: "/images/sara-gonzalez-2.jpg",
   },
 ];
 
